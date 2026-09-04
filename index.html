@@ -15,6 +15,9 @@
 html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
 :root{--red:#CE2028;--red-light:#fdf2f2;--cream:#f9f5f0;--cream2:#f3ede5;--white:#fff;--nav-h:80px}
 body{font-family:'Montserrat',sans-serif;color:#3a3230;background:#fff}
+/* When an overlay/subpage is open, prevent the background from scrolling so the overlay acts as a separate screen */
+body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
+
 
   
 /* ===== NAV — desktop ===== */
@@ -1269,9 +1272,13 @@ function openClients(){
   var ov = document.getElementById('clients-overlay');
   ov.classList.add('open');
   ov.scrollTop = 0;
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
 }
 function closeClients(){
   document.getElementById('clients-overlay').classList.remove('open');
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 
 /* ===== SLIDER ===== */
@@ -1332,9 +1339,13 @@ function openHistoria(){
   var ov=document.getElementById('historia-overlay');
   ov.classList.add('open');
   ov.scrollTop=0;
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
 }
 function closeHistoria(){
   document.getElementById('historia-overlay').classList.remove('open');
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 
 /* ===== CATALOG OVERLAY ===== */
@@ -1342,10 +1353,14 @@ function openCatalog(mode){
   var ov=document.getElementById('catalog-overlay');
   ov.classList.add('open');
   ov.scrollTop=0;
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
   if(mode){setMode(mode);}else{renderProducts();}
 }
 function closeCatalog(){
   document.getElementById('catalog-overlay').classList.remove('open');
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 
 /* ===== COLOR SWATCH MAP ===== */
@@ -1772,6 +1787,8 @@ function openProductDetail(id){
   var ov=document.getElementById('product-overlay');
   ov.classList.add('open');
   ov.scrollTop=0;
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
 
   var imgHtml = p.foto
     ? '<img src="'+p.foto+'" alt="'+p.nombre+'" style="max-width:100%;max-height:280px;object-fit:contain;border-radius:10px;">'
@@ -1947,6 +1964,8 @@ function addFromDetail(id, nombre, capacidad, unidPorBulto){
 
 function closeProductDetail(){
   document.getElementById('product-overlay').classList.remove('open');
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 renderProducts();
 
@@ -2054,22 +2073,26 @@ function openCert(filename){
   var modal=document.getElementById('cert-modal');
   document.getElementById('cert-modal-img').src=filename;
   modal.style.display='flex';
-  document.body.style.overflow='hidden';
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
 }
 function closeCert(){
   document.getElementById('cert-modal').style.display='none';
   document.getElementById('cert-modal-img').src='';
-  document.body.style.overflow='';
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 function openEnvasesCerts(){
   var ov=document.getElementById('envases-cert-overlay');
   ov.classList.add('open');
   ov.scrollTop=0;
-  document.body.style.overflow='hidden';
+  document.documentElement.classList.add('overlay-open');
+  document.body.classList.add('overlay-open');
 }
 function closeEnvasesCerts(){
   document.getElementById('envases-cert-overlay').classList.remove('open');
-  document.body.style.overflow='';
+  document.documentElement.classList.remove('overlay-open');
+  document.body.classList.remove('overlay-open');
 }
 </script>
 </body>

@@ -85,8 +85,13 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .strip span{color:rgba(255,255,255,0.9);font-size:13px;padding:0 25px;border-right:1px solid rgba(255,255,255,0.4)}.strip span:last-child{border-right:none}
 
 .section{padding:3rem 2rem;background:#fff}
-.section-cream{padding:3rem 2rem;background:var(--cream)}
-.section-cream2{padding:3rem 2rem;background:var(--cream2)}
+.section-cream{padding:3rem 2rem;background:#fff}
+.section-cream2{padding:3rem 2rem;background:#fff}
+.section,.section-cream,.section-cream2,.clients-section{position:relative}
+#s-catalogo::before,#s-clientes::before,#s-sede::before,#s-certificaciones::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:1;
+  background:linear-gradient(to bottom,rgba(206,32,40,0.07),rgba(206,32,40,0));
+}
 .sec-title{font-size:21px;font-weight:500;color:var(--red);text-align:center;margin-bottom:0.35rem}
 .sec-div{width:40px;height:3px;background:var(--red);opacity:0.3;margin:0.4rem auto 1.5rem;border-radius:2px}
 
@@ -114,7 +119,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   display:none;
   position:fixed;
   top:var(--nav-h);left:0;right:0;bottom:0;
-  background:var(--cream);
+  background:#fff;
   z-index:90;
   overflow-y:auto;
 }
@@ -129,7 +134,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .historia-photo-vintage{filter:sepia(0.45) saturate(0.75) contrast(0.92) brightness(0.92);opacity:0.9;box-shadow:0 6px 20px rgba(0,0,0,0.2);position:relative;}
 .historia-photo-wrap{position:relative;overflow:hidden;border-radius:4px;margin-top:0.5rem;min-height:240px;height:240px;}
 .historia-photo-wrap::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(20,14,10,0.35) 100%);pointer-events:none;}
-.historia-photo-placeholder{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f0e6dc,#f0e6dc 10px,#e8ddd0 10px,#e8ddd0 20px);border:2px dashed #d8c9b8;min-height:240px;}
+.historia-photo-placeholder{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f6f6f7,#f6f6f7 10px,#efeff0 10px,#efeff0 20px);border:2px dashed #dcdcde;min-height:240px;}
 .historia-photo-placeholder::before{content:'Espacio para foto';position:absolute;z-index:1;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;color:#a89684;letter-spacing:0.3px;}
 .historia-photo-placeholder::after{display:none;}
 .historia-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;color:var(--red);margin-bottom:1.5rem;}
@@ -145,7 +150,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   display:none;
   position:fixed;
   top:var(--nav-h);left:0;right:0;bottom:0;
-  background:var(--cream);
+  background:#fff;
   z-index:90;
   overflow-y:auto;
 }
@@ -154,14 +159,14 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 
 .catalog-inner{padding:2rem 2rem 4rem;max-width:1060px;margin:0 auto;}
 .catalog-topbar{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap;}
-.cat-back{background:#fff;border:1.5px solid #e5dbd4;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;color:#888;cursor:pointer;font-family:'Montserrat',sans-serif;display:flex;align-items:center;gap:6px;transition:border-color 0.15s,color 0.15s;flex-shrink:0;}
+.cat-back{background:#fff;border:1.5px solid #e6e6e8;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;color:#888;cursor:pointer;font-family:'Montserrat',sans-serif;display:flex;align-items:center;gap:6px;transition:border-color 0.15s,color 0.15s;flex-shrink:0;}
 .cat-back:hover{border-color:var(--red);color:var(--red);}
 .cat-page-title{font-size:20px;font-weight:500;color:var(--red);}
 
 /* cat-modes inside overlay (small buttons) */
 .cat-modes{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;max-width:700px;margin:0 auto 2rem}
 @media(min-width:600px){.cat-modes{grid-template-columns:repeat(4,1fr)}}
-.mode-btn{background:#fff;border:1.5px solid #e5dbd4;border-radius:12px;padding:1rem 0.75rem;text-align:center;cursor:pointer;transition:border-color 0.18s,transform 0.15s,box-shadow 0.15s;font-family:'Montserrat',sans-serif}
+.mode-btn{background:#fff;border:1.5px solid #e6e6e8;border-radius:12px;padding:1rem 0.75rem;text-align:center;cursor:pointer;transition:border-color 0.18s,transform 0.15s,box-shadow 0.15s;font-family:'Montserrat',sans-serif}
 .mode-btn:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 4px 14px rgba(206,32,40,0.1)}
 .mode-btn.active{border-color:var(--red);background:var(--red-light);box-shadow:0 4px 14px rgba(206,32,40,0.1)}
 .mode-icon{width:44px;height:44px;background:var(--red-light);border-radius:50%;margin:0 auto 0.5rem;display:flex;align-items:center;justify-content:center}
@@ -265,12 +270,13 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .filter-panel.active{display:block}
 .filter-title{font-size:13px;font-weight:600;color:#888;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em}
 .filter-options{display:flex;flex-wrap:wrap;gap:0.5rem}
-.filter-chip{background:#fff;border:1.5px solid #e5dbd4;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:#666;cursor:pointer;transition:all 0.15s;font-family:'Montserrat',sans-serif}
+.filter-chip{background:#fff;border:1.5px solid #e6e6e8;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:#666;cursor:pointer;transition:all 0.15s;font-family:'Montserrat',sans-serif}
 .filter-chip:hover{border-color:var(--red);color:var(--red)}
 .filter-chip.active{background:var(--red);border-color:var(--red);color:#fff}
 
 .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.75rem;max-width:960px;margin:0 auto}
-.product-card{background:#fff;border:1px solid #e5dbd4;border-radius:10px;padding:1rem;text-align:center;display:none}
+.product-card{background:#fff;border:1px solid #e8e8ea;border-radius:10px;padding:1rem;text-align:center;display:none;box-shadow:0 2px 10px rgba(0,0,0,0.05);transition:box-shadow .2s,transform .2s}
+.product-card:hover{box-shadow:0 8px 22px rgba(0,0,0,0.09);transform:translateY(-2px)}
 .product-card.visible{display:block}
 .prod-img{width:100%;height:120px;background:transparent;border-radius:6px;margin:0 auto 0.6rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .prod-img img{width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;display:block}
@@ -386,7 +392,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   .clients-grid-full{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 }
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:880px;margin:0 auto}
-.why-card{text-align:center;padding:1.5rem;background:#fff;border-radius:12px;border:1px solid #e5dbd4}
+.why-card{text-align:center;padding:1.5rem;background:#fff;border-radius:12px;border:1px solid #ececee;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
 .why-icon{width:44px;height:44px;background:var(--red-light);border-radius:50%;margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center}
 .why-card h3{font-size:14px;font-weight:500;color:var(--red);margin-bottom:4px}
 .why-card p{font-size:12px;color:#999;line-height:1.55}
@@ -395,11 +401,11 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .loc-wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
 .loc-info h3{font-size:16px;font-weight:500;color:var(--red);margin-bottom:1rem}
 .loc-row{display:flex;gap:10px;margin-bottom:1rem;align-items:flex-start}
-.loc-ico{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #e5dbd4}
+.loc-ico{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #e6e6e8}
 .loc-txt{font-size:13px;color:#666;line-height:1.5;padding-top:6px}
 .loc-txt strong{display:block;color:#444;font-size:13px}
-.map-box{background:#ede5dd;border-radius:12px;height:210px;display:flex;align-items:center;justify-content:center;border:1px solid #ddd5cc;flex-direction:column;gap:0.5rem;cursor:pointer;transition:background 0.15s}
-.map-box:hover{background:#e4dbd2}
+.map-box{background:#f1f1f2;border-radius:12px;height:210px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e2e4;flex-direction:column;gap:0.5rem;cursor:pointer;transition:background 0.15s}
+.map-box:hover{background:#eaeaeb}
 .map-box p{font-size:13px;color:#666}
 
 .contact-section{background:var(--red);padding:2.75rem 2rem;text-align:center;color:#fff}
@@ -433,7 +439,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .ci-rm{background:transparent;border:none;color:#ddd;cursor:pointer;font-size:18px;margin-left:6px}
 .ci-rm:hover{color:var(--red)}
 .cart-ft{padding:1rem 1.25rem;border-top:1px solid #f0e8e0}
-.cart-note{width:100%;border:1px solid #e0d8d0;border-radius:6px;padding:8px 10px;font-size:13px;resize:vertical;min-height:70px;font-family:'Montserrat',sans-serif;color:#3a3230;margin-bottom:0.75rem;background:var(--cream)}
+.cart-note{width:100%;border:1px solid #e0d8d0;border-radius:6px;padding:8px 10px;font-size:13px;resize:vertical;min-height:70px;font-family:'Montserrat',sans-serif;color:#3a3230;margin-bottom:0.75rem;background:#fff}
 .cart-sub{width:100%;background:var(--red);color:#fff;border:none;border-radius:6px;padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Montserrat',sans-serif}
 
 /* ===== CERTIFICACIONES ===== */
@@ -501,7 +507,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 
 .cert-logos{display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap;margin-top:0.5rem}
 .cert-logo-btn{
-  background:#fff;border:1.5px solid #e5dbd4;border-radius:14px;
+  background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.05);border:1.5px solid #e6e6e8;border-radius:14px;
   padding:1.25rem 2rem;cursor:pointer;
   transition:border-color 0.18s,transform 0.18s,box-shadow 0.18s;
   display:flex;align-items:center;justify-content:center;
@@ -514,7 +520,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .cert-overlay{
   display:none;position:fixed;
   top:var(--nav-h);left:0;right:0;bottom:0;
-  background:var(--cream);z-index:90;overflow-y:auto;
+  background:#fff;z-index:90;overflow-y:auto;
 }
 .cert-overlay.open{display:block;animation:catIn 0.25s ease}
 .cert-inner{padding:2rem 2rem 4rem;max-width:960px;margin:0 auto}
@@ -522,7 +528,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 
 .cert-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
 .cert-item{
-  background:#fff;border:1.5px solid #e5dbd4;border-radius:12px;
+  background:#fff;border:1.5px solid #e6e6e8;border-radius:12px;
   padding:1.25rem 1rem;text-align:center;cursor:pointer;
   transition:border-color 0.18s,box-shadow 0.18s;
 }
@@ -531,7 +537,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .cert-item-label{font-size:12px;color:#888;line-height:1.4}
 
 /* PDF viewer area */
-.cert-viewer{display:none;background:#fff;border:1px solid #e5dbd4;border-radius:12px;overflow:hidden}
+.cert-viewer{display:none;background:#fff;border:1px solid #e6e6e8;border-radius:12px;overflow:hidden}
 .cert-viewer.open{display:block}
 .cert-viewer-header{background:var(--red);color:#fff;padding:0.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
 .cert-viewer-close{background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1}
@@ -852,7 +858,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   <div class="sec-title">Quiénes somos</div>
   <div class="sec-div"></div>
   <div class="about-wrap">
-    <div class="about-box"><strong>Amoplast SA</strong> nace en la ciudad de Rosario en <strong>1963</strong>, siendo la <strong>primera fábrica de envases plásticos del interior del país</strong>. A lo largo de más de seis décadas, crecimos para convertirnos en un referente del packaging industrial en Argentina, atendiendo a los sectores alimenticio, químico, cosmético y agropecuario con la misma calidad y compromiso de siempre.</div>
+    <div class="about-box"><strong>Amoplast SA</strong> nace en la ciudad de Rosario en <strong>1963</strong>, siendo la <strong>primera fábrica de envases plásticos del interior del país</strong>. Desde entonces, crecemos junto a nuestros clientes, con la calidad y el compromiso de siempre.</div>
     <div class="about-stats">
       <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Stock permanente</div></div>
       <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Años de experiencia</div></div>
@@ -1067,7 +1073,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
       </div>
       </div>
     </div>
-  <div class="map-box" style="padding:0; overflow:hidden; height:100%; min-height:200px; position:relative; background:#f9f5f0; border-radius:12px; border:1px solid #e8ddd5;">
+  <div class="map-box" style="padding:0; overflow:hidden; height:100%; min-height:200px; position:relative; background:#fff; border-radius:12px; border:1px solid #e6e6e8;">
   <iframe 
     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4076.3018247739387!2d-60.63065326481018!3d-32.97151285041454!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7ac9d58a15865%3A0x1f845069f71b9601!2sAmoplast!5e0!3m2!1ses!2sar!4v1776909510026!5m2!1ses!2sar" 
     width="100%" 
@@ -1139,27 +1145,27 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-bottom:1rem;">
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Envases PEAD Blanco</div>
-        <img src="Certificado-PEAD-Blanco.jpg" alt="Certificado PEAD Blanco" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="Certificado-PEAD-Blanco.jpg" alt="Certificado PEAD Blanco" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Envases PEAD Natural</div>
-        <img src="Certificado-PEAD-Natural.jpg" alt="Certificado PEAD Natural" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="Certificado-PEAD-Natural.jpg" alt="Certificado PEAD Natural" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Tapas PEBD Color Blanco</div>
-        <img src="Certificado-PEBD-TapasBlancas.jpg" alt="Certificado PEBD Tapas Blancas" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="Certificado-PEBD-TapasBlancas.jpg" alt="Certificado PEBD Tapas Blancas" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Envases PET Cristal</div>
-        <img src="Certificado-PET-Cristal.jpg" alt="Certificado PET Cristal" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="Certificado-PET-Cristal.jpg" alt="Certificado PET Cristal" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Envases PVC Cristal</div>
-        <img src="Certificado-PVC-Cristal.jpg" alt="Certificado PVC Cristal" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="Certificado-PVC-Cristal.jpg" alt="Certificado PVC Cristal" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
       <div style="text-align:center;">
         <div style="font-size:11px;color:#CE2028;font-weight:700;margin-bottom:5px;">Tapas PEAD</div>
-        <img src="assal certificado tapas PE AD.jpg" alt="Certificado Tapas PEAD" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e8ddd5;">
+        <img src="assal certificado tapas PE AD.jpg" alt="Certificado Tapas PEAD" style="width:100%;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #e6e6e8;">
       </div>
     </div>
   </div>
@@ -1212,10 +1218,10 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
         <p style="font-size:12px;color:#999">Nos pondremos en contacto a la brevedad.</p>
       </div>
       <form id="cart-form" onsubmit="submitQuote(event)">
-        <input type="text" id="c-nombre" placeholder="Nombre y Apellido *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:var(--cream);">
-        <input type="text" id="c-empresa" placeholder="Empresa / Razón Social *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:var(--cream);">
-        <input type="text" id="c-localidad" placeholder="Localidad y Provincia *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:var(--cream);">
-        <input type="tel" id="c-tel" placeholder="Teléfono *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:var(--cream);">
+        <input type="text" id="c-nombre" placeholder="Nombre y Apellido *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:#fff;">
+        <input type="text" id="c-empresa" placeholder="Empresa / Razón Social *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:#fff;">
+        <input type="text" id="c-localidad" placeholder="Localidad y Provincia *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:#fff;">
+        <input type="tel" id="c-tel" placeholder="Teléfono *" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid #e0d8d0;font-family:'Montserrat',sans-serif;font-size:13px;background:#fff;">
         <textarea class="cart-note" id="cart-note" placeholder="Aclaraciones o notas del pedido..."></textarea>
         <button type="submit" class="cart-sub">Enviar cotización por mail</button>
       </form>

@@ -88,7 +88,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .section-cream{padding:3rem 2rem;background:#fff}
 .section-cream2{padding:3rem 2rem;background:#fff}
 .section,.section-cream,.section-cream2,.clients-section{position:relative}
-#s-catalogo::before,#s-clientes::before,#s-sede::before,#s-certificaciones::before{
+#s-catalogo::before,#s-clientes::before,#s-sede::before,#s-certificaciones::before,#s-porque-elegirnos::before{
   content:'';position:absolute;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:1;
   background:linear-gradient(to bottom,rgba(206,32,40,0.07),rgba(206,32,40,0));
 }
@@ -290,8 +290,8 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 
 /* ===== CLIENTES CAROUSEL ===== */
 .clients-section{padding:3.5rem 0;background:#fff;overflow:hidden}
-.clients-section .sec-title{margin-bottom:0.35rem}
-.clients-section .sec-div{margin-bottom:2rem}
+.clients-section .sec-title{margin-bottom:0.35rem;color:var(--red)}
+.clients-section .sec-div{margin-bottom:2rem;background:var(--red);opacity:0.3}
 
 .carousel-track-wrap{
   position:relative;
@@ -340,6 +340,8 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   background:#fff;
   transition:border-color 0.2s,box-shadow 0.2s;
 }
+.clients-section .logo-item{border:0;border-radius:0;padding:0;background:transparent}
+.clients-section .logo-item:hover{border-color:transparent;box-shadow:none}
 .logo-item:hover{border-color:#d4a8a8;box-shadow:0 4px 14px rgba(206,32,40,0.08)}
 .logo-item img{
   width:100%;height:100%;
@@ -391,6 +393,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   .logo-item{width:90px;height:54px;padding:0.4rem 0.6rem}
   .clients-grid-full{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 }
+.why-section{background:#fff}
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:880px;margin:0 auto}
 .why-card{text-align:center;padding:1.5rem;background:#fff;border-radius:12px;border:1px solid #ececee;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
 .why-icon{width:44px;height:44px;background:var(--red-light);border-radius:50%;margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center}
@@ -415,6 +418,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .cbtn{background:#fff;color:var(--red);border:none;padding:11px 22px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:500}
 .cbtn:hover{background:#fdf2f2}
 .cbtn-out{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.5);padding:11px 22px;border-radius:6px;font-size:13px;cursor:pointer}
+.c-actions .cbtn-out{justify-content:center}
 .c-info{display:flex;gap:2rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
 .c-info span{font-size:12px;opacity:0.75}
 
@@ -1025,7 +1029,7 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
   </div>
 </div>
 
-<div class="section">
+<div class="section why-section" id="s-porque-elegirnos">
   <div class="sec-title">¿Por qué elegirnos?</div>
   <div class="sec-div"></div>
   <div class="why-grid">

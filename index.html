@@ -276,11 +276,14 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
 .filter-chip{background:#fff;border:1.5px solid #e6e6e8;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:#666;cursor:pointer;transition:all 0.15s;font-family:'Montserrat',sans-serif}
 .filter-chip:hover{border-color:var(--red);color:var(--red)}
 .filter-chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.linea-selected-chip{display:inline-flex;align-items:center;gap:8px}
+.linea-selected-chip span{font-size:16px;line-height:1}
 
 .products-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.75rem;max-width:1060px;margin:0 auto}
 .product-card{background:#fff;border:1px solid #e8e8ea;border-radius:10px;padding:0.7rem 0.6rem;text-align:center;display:none;box-shadow:0 2px 10px rgba(0,0,0,0.05);transition:box-shadow .2s,transform .2s}
 .product-card:hover{box-shadow:0 8px 22px rgba(0,0,0,0.09);transform:translateY(-2px)}
 .product-card.visible{display:block}
+.line-card{cursor:pointer}
 .prod-img{width:100%;aspect-ratio:4/3;background:transparent;border-radius:6px;margin:0 auto 0.35rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .prod-img img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .prod-code{font-size:11px;color:#bbb}
@@ -807,10 +810,12 @@ body.overlay-open, html.overlay-open{overflow:hidden;height:100vh;}
       </div>
     </div>
     <div class="filter-panel" id="fp-linea">
-      <div class="filter-title">Seleccioná una línea</div>
-      <div class="filter-options" id="linea-chips">
-        <div class="filter-chip active" onclick="setFilter('linea','todas')">Todas</div>
-      </div>
+      <div class="filter-title" id="linea-filter-title">Seleccioná una línea</div>
+      <button type="button" class="cat-back" id="linea-back" onclick="showAllLines()" style="display:none;margin-bottom:0.75rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Todas las líneas
+      </button>
+      <button type="button" class="filter-chip active linea-selected-chip" id="linea-selected-chip" onclick="setFilter('linea','todas')" style="display:none"></button>
     </div>
 
     <div class="products-grid" id="products-grid"></div>
@@ -1694,6 +1699,12 @@ var PRODUCTS=[
 ];
 
 var currentMode='categoria',currentFilter='todas';
+var currentLineGroup=null;
+
+var LINE_IMAGES={
+  // Agregá aquí las fotos grupales, por ejemplo: 'A': 'lineas/linea-a.jpg',
+};
+var LINE_GROUPS={D:true,GO:true,W:true,U:true,P:true,PI:true};
 
 function capRange(cc){
   if(cc<=100)return '0-100';
@@ -1711,51 +1722,126 @@ function lineaSort(a, b){
   var numB = partsB[1] ? parseInt(partsB[1]) : 0;
   return numA - numB;
 }
-function lineaLetra(linea){
-  return linea.replace(/\/.*$/,'').trim();
+function lineaGroup(linea){
+  var prefix=linea.split('/')[0];
+  return LINE_GROUPS[prefix]?prefix:null;
 }
 function productMatches(p){
   if(currentFilter==='todas')return true;
   if(currentMode==='categoria')return p.categoria===currentFilter;
   if(currentMode==='capacidad')return capRange(p.capacidad)===currentFilter;
   if(currentMode==='material')return p.material===currentFilter;
-  if(currentMode==='linea')return lineaLetra(p.linea)===currentFilter;
+  if(currentMode==='linea')return p.linea===currentFilter;
   return true;
 }
-/* Genera dinámicamente los chips de línea a partir de los productos */
-function buildLineaChips(){
-  var seen={};
-  var letras=[];
+
+function renderLineCards(grid){
+  var lines={};
   PRODUCTS.forEach(function(p){
-    var l=lineaLetra(p.linea);
-    if(!seen[l]){seen[l]=true;letras.push(l);}
+    if(!lines[p.linea])lines[p.linea]=[];
+    lines[p.linea].push(p);
   });
-  letras.sort(function(a,b){return a.localeCompare(b,'es');});
-  var container=document.getElementById('linea-chips');
-  letras.forEach(function(l){
-    var chip=document.createElement('div');
-    chip.className='filter-chip';
-    chip.textContent='Línea '+l;
-    chip.setAttribute('onclick',"setFilter('linea','"+l+"')");
-    container.appendChild(chip);
+  var cards=[];
+  if(currentLineGroup){
+    Object.keys(lines).forEach(function(line){
+      if(lineaGroup(line)===currentLineGroup){
+        cards.push({key:line,label:line,products:lines[line],group:null});
+      }
+    });
+  }else{
+    var addedGroups={};
+    Object.keys(lines).forEach(function(line){
+      var group=lineaGroup(line);
+      if(group){
+        if(!addedGroups[group]){
+          addedGroups[group]=true;
+          var groupProducts=[];
+          Object.keys(lines).forEach(function(member){
+            if(lineaGroup(member)===group)groupProducts=groupProducts.concat(lines[member]);
+          });
+          cards.push({key:group,label:group,products:groupProducts,group:group});
+        }
+      }else{
+        cards.push({key:line,label:line,products:lines[line],group:null});
+      }
+    });
+  }
+  cards.sort(function(a,b){return lineaSort(a.label,b.label);});
+  cards.forEach(function(item){
+    var card=document.createElement('div');
+    card.className='product-card visible line-card';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',item.group?'Ver variantes de la línea '+item.label:'Ver productos de la línea '+item.label);
+    card.onclick=function(){
+      if(item.group)openLineGroup(item.group);
+      else setFilter('linea',item.key);
+    };
+    card.onkeydown=function(event){
+      if(event.key==='Enter'||event.key===' '){
+        event.preventDefault();
+        if(item.group)openLineGroup(item.group);
+        else setFilter('linea',item.key);
+      }
+    };
+    var image=LINE_IMAGES[item.key]||(item.products.length===1&&item.products[0].foto?item.products[0].foto:'');
+    var imgHtml=image
+      ? '<img src="'+image+'" alt="Línea '+item.label+'">'
+      : '<svg width="28" height="36" viewBox="0 0 24 32" fill="none" stroke="#e0c8c0" stroke-width="1.2"><rect x="4" y="6" width="16" height="22" rx="3"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg>';
+    card.innerHTML='<div class="prod-img">'+imgHtml+'</div><div class="prod-cap">Línea '+item.label+'</div>';
+    grid.appendChild(card);
   });
 }
-buildLineaChips();
+
+function openLineGroup(group){
+  currentLineGroup=group;
+  currentFilter='todas';
+  updateLineSelection();
+  renderProducts();
+}
+function showAllLines(){
+  currentLineGroup=null;
+  currentFilter='todas';
+  updateLineSelection();
+  renderProducts();
+}
+
 function setMode(mode){
   currentMode=mode;currentFilter='todas';
+  currentLineGroup=null;
   document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active');});
   document.getElementById('mode-'+mode).classList.add('active');
   document.querySelectorAll('.filter-panel').forEach(function(p){p.classList.remove('active');});
   document.getElementById('fp-'+mode).classList.add('active');
   document.querySelectorAll('#fp-'+mode+' .filter-chip').forEach(function(c,i){c.classList.toggle('active',i===0);});
+  updateLineSelection();
   renderProducts();
 }
 function setFilter(mode,val){
   currentFilter=val;
+  if(mode==='linea'){
+    updateLineSelection();
+    renderProducts();
+    return;
+  }
   document.querySelectorAll('#fp-'+mode+' .filter-chip').forEach(function(c){
     c.classList.toggle('active',c.getAttribute('onclick').indexOf("'"+val+"'")+1>0);
   });
   renderProducts();
+}
+
+function updateLineSelection(){
+  var title=document.getElementById('linea-filter-title');
+  var back=document.getElementById('linea-back');
+  var chip=document.getElementById('linea-selected-chip');
+  var selected=currentMode==='linea'&&currentFilter!=='todas';
+  var browsingGroup=currentMode==='linea'&&!selected&&currentLineGroup!==null;
+  title.textContent=browsingGroup?'Seleccioná una variante de Línea '+currentLineGroup:'Seleccioná una línea';
+  title.style.display=selected?'none':'';
+  back.style.display=browsingGroup?'inline-flex':'none';
+  chip.style.display=selected?'inline-flex':'none';
+  chip.innerHTML=selected?'Línea '+currentFilter+' <span aria-hidden="true">×</span>':'';
+  chip.setAttribute('aria-label',selected?'Quitar filtro de línea '+currentFilter:'');
 }
 
 function catLabel(cat){
@@ -1769,6 +1855,11 @@ function renderProducts(){
   var grid=document.getElementById('products-grid');
   var noRes=document.getElementById('no-results');
   grid.innerHTML='';
+  if(currentMode==='linea'&&currentFilter==='todas'){
+    renderLineCards(grid);
+    noRes.style.display='none';
+    return;
+  }
   var sorted=PRODUCTS.slice();
   if(currentMode==='linea'){
     sorted.sort(function(a,b){return lineaSort(a.linea, b.linea)||a.capacidad-b.capacidad;});
